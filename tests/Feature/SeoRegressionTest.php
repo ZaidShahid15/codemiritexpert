@@ -13,7 +13,7 @@ class SeoRegressionTest extends TestCase
      * Expected SHA256 checksums from baseline.
      */
     private const ROBOTS_SHA256 = '71dfa504b648eb2e9d246ef878f8969ea2fa1bfa73ee799febe4c113292c09df';
-    private const SITEMAP_SHA256 = 'a7fe211ee2218aa6fbc65c07d1e2d65977a1dc7b9b581d8a23696aefc79bfe86';
+    private const SITEMAP_SHA256 = 'cde2ccc949fa0e7dc1ed10e90963c73f9a829b6882fd7b0ee639e63358b8d87d';
 
     /**
      * Assert the SHA256 checksum of public/robots.txt against the baseline.

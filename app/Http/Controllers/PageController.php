@@ -666,7 +666,7 @@ $response = OpenAI::client(config(\'services.openai.key\'))
         \Illuminate\Support\Facades\URL::forceScheme('https');
 
         $urls = [
-            ['loc' => route('home'), 'lastmod' => now()->startOfMonth()->toAtomString(), 'changefreq' => 'weekly', 'priority' => '1.0'],
+            ['loc' => rtrim(config('app.url'), '/') . '/', 'lastmod' => now()->startOfMonth()->toAtomString(), 'changefreq' => 'weekly', 'priority' => '1.0'],
             ['loc' => route('services'), 'lastmod' => now()->startOfMonth()->toAtomString(), 'changefreq' => 'weekly', 'priority' => '0.8'],
             ['loc' => route('landing.law-firm'), 'lastmod' => now()->startOfMonth()->toAtomString(), 'changefreq' => 'weekly', 'priority' => '0.8'],
             ['loc' => route('landing.clinic'), 'lastmod' => now()->startOfMonth()->toAtomString(), 'changefreq' => 'weekly', 'priority' => '0.8'],
