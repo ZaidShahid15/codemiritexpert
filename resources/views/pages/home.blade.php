@@ -99,6 +99,7 @@
 
             <form action="{{ route('contact.audit') }}" method="POST" class="space-y-5 relative z-10">
                 @csrf
+                <input type="hidden" name="form_source" value="Home - Free Website Audit">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
                         <input type="text" name="name" placeholder="Your Name *" required class="w-full bg-brand-black/50 border border-white/10 focus:border-brand-blue rounded-xl px-4 py-3 text-white font-inter text-sm outline-none transition">
@@ -751,6 +752,7 @@
             <div class="lg:col-span-3 bg-brand-card border border-white/5 rounded-2xl p-8 shadow-xl" data-aos="fade-right">
                 <form action="{{ route('contact.send') }}" method="POST" class="space-y-5">
                     @csrf
+                    <input type="hidden" name="form_source" value="Home - Contact Form">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div>
                             <label class="font-grotesk text-sm text-brand-muted block mb-2">Full Name *</label>

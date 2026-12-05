@@ -28,6 +28,7 @@
             <div class="lg:col-span-7 bg-brand-card border border-white/5 rounded-3xl p-8 sm:p-10 md:p-12 shadow-2xl" style="padding: 2.25rem;" data-aos="fade-right">
                 <form action="{{ route('contact.send') }}" method="POST" class="space-y-6">
                     @csrf
+                    <input type="hidden" name="form_source" value="Contact Page">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="font-grotesk text-sm text-brand-muted block mb-2 font-medium">Full Name *</label>

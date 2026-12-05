@@ -164,6 +164,7 @@
 
                     <form action="{{ route('contact.send') }}" method="POST" class="space-y-4">
                         @csrf
+                        <input type="hidden" name="form_source" value="Service Detail - {{ $service['title'] ?? 'Service' }}">
                         {{-- Hidden parameters to satisfy ContactFormRequest validation rules --}}
                         <input type="hidden" name="phone" value="">
                         <input type="hidden" name="budget" value="Under $500">

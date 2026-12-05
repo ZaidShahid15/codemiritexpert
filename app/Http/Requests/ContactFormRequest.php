@@ -20,6 +20,7 @@ class ContactFormRequest extends FormRequest
             'service'     => 'required|in:Website,Web App,AI Tool,eCommerce,Other',
             'description' => 'required|string|min:20|max:2000',
             'budget'      => 'required|in:Under $500,$500–$1000,$1000–$3000,$3000+',
+            'form_source' => 'nullable|string|max:120',
         ];
     }
 }
