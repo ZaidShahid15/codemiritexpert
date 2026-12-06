@@ -164,6 +164,10 @@
 
                     <form action="{{ route('contact.send') }}" method="POST" class="space-y-4">
                         @csrf
+                        @honeypot
+                        @error('rate_limit')
+                        <div class="bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl px-4 py-3 text-sm">{{ $message }}</div>
+                        @enderror
                         <input type="hidden" name="form_source" value="Service Detail - {{ $service['title'] ?? 'Service' }}">
                         {{-- Hidden parameters to satisfy ContactFormRequest validation rules --}}
                         <input type="hidden" name="phone" value="">
@@ -205,6 +209,8 @@
                                       class="w-full bg-brand-black border border-white/10 focus:border-brand-blue rounded-xl px-4 py-3 text-white font-inter text-sm outline-none transition resize-none @error('description') border-red-500 @enderror">{{ old('description') }}</textarea>
                             @error('description')<p class="text-red-400 text-xs mt-1">{{ $message }}</p>@enderror
                         </div>
+
+                        @include('components.turnstile')
 
                         <button type="submit" class="w-full bg-brand-blue hover:bg-brand-blue-hover text-white font-semibold py-3.5 rounded-xl transition-all duration-200 text-sm font-inter shadow-lg shadow-brand-blue/20 mt-2">
                             Send Message →

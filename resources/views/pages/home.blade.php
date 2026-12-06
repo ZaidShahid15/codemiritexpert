@@ -99,30 +99,39 @@
 
             <form action="{{ route('contact.audit') }}" method="POST" class="space-y-5 relative z-10">
                 @csrf
+                @honeypot
+                @error('rate_limit')
+                <div class="bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl px-4 py-3 text-sm">{{ $message }}</div>
+                @enderror
                 <input type="hidden" name="form_source" value="Home - Free Website Audit">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
-                        <input type="text" name="name" placeholder="Your Name *" required class="w-full bg-brand-black/50 border border-white/10 focus:border-brand-blue rounded-xl px-4 py-3 text-white font-inter text-sm outline-none transition">
+                        <input type="text" name="name" value="{{ old('name') }}" placeholder="Your Name *" required class="w-full bg-brand-black/50 border border-white/10 focus:border-brand-blue rounded-xl px-4 py-3 text-white font-inter text-sm outline-none transition @error('name') border-red-500 @enderror">
+                        @error('name')<p class="text-red-400 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
                     <div>
-                        <input type="email" name="email" placeholder="Email Address *" required class="w-full bg-brand-black/50 border border-white/10 focus:border-brand-blue rounded-xl px-4 py-3 text-white font-inter text-sm outline-none transition">
+                        <input type="email" name="email" value="{{ old('email') }}" placeholder="Email Address *" required class="w-full bg-brand-black/50 border border-white/10 focus:border-brand-blue rounded-xl px-4 py-3 text-white font-inter text-sm outline-none transition @error('email') border-red-500 @enderror">
+                        @error('email')<p class="text-red-400 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
-                        <input type="url" name="website_url" placeholder="Website URL (Optional)" class="w-full bg-brand-black/50 border border-white/10 focus:border-brand-blue rounded-xl px-4 py-3 text-white font-inter text-sm outline-none transition">
+                        <input type="url" name="website_url" value="{{ old('website_url') }}" placeholder="Website URL (Optional)" class="w-full bg-brand-black/50 border border-white/10 focus:border-brand-blue rounded-xl px-4 py-3 text-white font-inter text-sm outline-none transition @error('website_url') border-red-500 @enderror">
+                        @error('website_url')<p class="text-red-400 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
                     <div>
-                        <select name="business_type" required class="w-full bg-brand-black/50 border border-white/10 focus:border-brand-blue rounded-xl px-4 py-3 text-white font-inter text-sm outline-none transition">
+                        <select name="business_type" required class="w-full bg-brand-black/50 border border-white/10 focus:border-brand-blue rounded-xl px-4 py-3 text-white font-inter text-sm outline-none transition @error('business_type') border-red-500 @enderror">
                             <option value="">Select Business Type *</option>
-                            <option value="eCommerce">eCommerce</option>
-                            <option value="SaaS / Tech">SaaS / Tech</option>
-                            <option value="Agency / Services">Agency / Services</option>
-                            <option value="Local Business">Local Business</option>
-                            <option value="Other">Other</option>
+                            <option value="eCommerce" {{ old('business_type') === 'eCommerce' ? 'selected' : '' }}>eCommerce</option>
+                            <option value="SaaS / Tech" {{ old('business_type') === 'SaaS / Tech' ? 'selected' : '' }}>SaaS / Tech</option>
+                            <option value="Agency / Services" {{ old('business_type') === 'Agency / Services' ? 'selected' : '' }}>Agency / Services</option>
+                            <option value="Local Business" {{ old('business_type') === 'Local Business' ? 'selected' : '' }}>Local Business</option>
+                            <option value="Other" {{ old('business_type') === 'Other' ? 'selected' : '' }}>Other</option>
                         </select>
+                        @error('business_type')<p class="text-red-400 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
                 </div>
+                @include('components.turnstile')
                 <button type="submit" class="w-full bg-brand-blue hover:bg-brand-blue-hover text-white font-semibold py-4 rounded-xl transition font-inter mt-4 shadow-lg shadow-brand-blue/20">
                     Request Free Audit →
                 </button>
@@ -752,6 +761,10 @@
             <div class="lg:col-span-3 bg-brand-card border border-white/5 rounded-2xl p-8 shadow-xl" data-aos="fade-right">
                 <form action="{{ route('contact.send') }}" method="POST" class="space-y-5">
                     @csrf
+                    @honeypot
+                    @error('rate_limit')
+                    <div class="bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl px-4 py-3 text-sm">{{ $message }}</div>
+                    @enderror
                     <input type="hidden" name="form_source" value="Home - Contact Form">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div>
@@ -805,6 +818,8 @@
                                   class="w-full bg-brand-black border border-white/10 focus:border-brand-blue rounded-xl px-4 py-3 text-white font-inter text-sm outline-none transition resize-none @error('description') border-red-500 @enderror">{{ old('description') }}</textarea>
                         @error('description')<p class="text-red-400 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
+
+                    @include('components.turnstile')
 
                     <button type="submit" class="w-full bg-brand-blue hover:bg-brand-blue-hover text-white font-semibold py-4 rounded-xl transition font-inter shadow-lg shadow-brand-blue/20">
                         Send Message →

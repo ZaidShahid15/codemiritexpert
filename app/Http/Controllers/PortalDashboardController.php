@@ -140,7 +140,7 @@ class PortalDashboardController extends Controller
         $nextToken = (string) $request->attributes->get('portal_next_token');
 
         $validated = $request->validate([
-            'lead_stage' => 'required|in:hot,warm,cold,follow_up,converted,lost',
+            'lead_stage' => 'required|in:new,hot,warm,cold,follow_up,converted,lost',
         ]);
 
         $existing = $this->leadStore->find($lead);

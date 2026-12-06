@@ -5,7 +5,9 @@ namespace Tests\Feature;
 use App\Mail\LeadFollowupMail;
 use App\Services\JsonLeadStore;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\RateLimiter;
 use Tests\TestCase;
 
 class PortalAndLeadTest extends TestCase
@@ -29,6 +31,12 @@ class PortalAndLeadTest extends TestCase
         config()->set('portal.email', 'owner@codemiritexpert.online');
         config()->set('portal.password', 'SecretPass!2026');
         config()->set('portal.password_hash', null);
+        config()->set('honeypot.enabled', false);
+        config()->set('services.turnstile.secret_key', 'test-turnstile-secret');
+        Http::fake([
+            'https://challenges.cloudflare.com/turnstile/v0/siteverify' => Http::response(['success' => true]),
+        ]);
+        RateLimiter::clear('public-forms|127.0.0.1');
     }
 
     protected function tearDown(): void
@@ -45,21 +53,23 @@ class PortalAndLeadTest extends TestCase
         Mail::fake();
 
         $this->post(route('contact.send'), [
-            'form_source' => 'Contact Page',
-            'name'        => 'Alice Johnson',
-            'email'       => 'alice@example.com',
-            'phone'       => '+1 555 123 4567',
-            'service'     => 'Web App',
-            'budget'      => '$1000–$3000',
-            'description' => 'We need a custom Laravel SaaS platform built for our team.',
+            'form_source'           => 'Contact Page',
+            'name'                  => 'Alice Johnson',
+            'email'                 => 'alice@gmail.com',
+            'phone'                 => '+1 555 123 4567',
+            'service'               => 'Web App',
+            'budget'                => '$1000–$3000',
+            'description'           => 'We need a custom Laravel SaaS platform built for our team.',
+            'cf-turnstile-response' => 'valid-token',
         ])->assertSessionHas('success');
 
         $this->post(route('contact.audit'), [
-            'form_source'   => 'Home - Free Website Audit',
-            'name'          => 'Bob Builder',
-            'email'         => 'bob@builder.io',
-            'website_url'   => 'https://builder.io',
-            'business_type' => 'SaaS / Tech',
+            'form_source'           => 'Home - Free Website Audit',
+            'name'                  => 'Bob Builder',
+            'email'                 => 'bob@gmail.com',
+            'website_url'           => 'https://builder.io',
+            'business_type'         => 'SaaS / Tech',
+            'cf-turnstile-response' => 'valid-token',
         ])->assertSessionHas('audit_success');
 
         $store = new JsonLeadStore($this->leadsFile);
@@ -82,12 +92,13 @@ class PortalAndLeadTest extends TestCase
 
         // Seed a lead first
         $this->post(route('contact.send'), [
-            'form_source' => 'Landing - Clinic Website',
-            'name'        => 'Dr. Sarah',
-            'email'       => 'sarah@clinic.com',
-            'service'     => 'Website',
-            'budget'      => '$1000–$3000',
-            'description' => 'Looking to redesign our dental clinic website with online booking.',
+            'form_source'           => 'Landing - Clinic Website',
+            'name'                  => 'Dr. Sarah',
+            'email'                 => 'sarah@gmail.com',
+            'service'               => 'Website',
+            'budget'                => '$1000–$3000',
+            'description'           => 'Looking to redesign our dental clinic website with online booking.',
+            'cf-turnstile-response' => 'valid-token',
         ]);
 
         // Unauthenticated access to any /desk/{hash} must redirect to /vault-access
@@ -113,7 +124,7 @@ class PortalAndLeadTest extends TestCase
         $page1->assertStatus(200);
         $page1->assertSee('Dr. Sarah');
         $page1->assertSee('Landing - Clinic Website');
-        $page1->assertSee('sarah@clinic.com');
+        $page1->assertSee('sarah@gmail.com');
 
         // Session must now hold a brand-new token2 != token1
         $token2 = session('portal_active_token');

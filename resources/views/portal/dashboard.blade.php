@@ -135,7 +135,7 @@
 
                 <select name="stage" class="bg-brand-black border border-white/10 focus:border-brand-blue rounded-xl px-4 py-2.5 text-sm text-white outline-none">
                     <option value="">All Stages</option>
-                    @foreach(['hot' => 'Hot', 'warm' => 'Warm', 'cold' => 'Cold', 'follow_up' => 'Follow-Up', 'converted' => 'Converted', 'lost' => 'Lost'] as $key => $label)
+                    @foreach(['new' => 'New', 'hot' => 'Hot', 'warm' => 'Warm', 'cold' => 'Cold', 'follow_up' => 'Follow-Up', 'converted' => 'Converted', 'lost' => 'Lost'] as $key => $label)
                     <option value="{{ $key }}" {{ $filters['stage'] === $key ? 'selected' : '' }}>{{ $label }}</option>
                     @endforeach
                 </select>
@@ -161,7 +161,7 @@
                 @forelse($leads as $lead)
                 @php
                     $leadStatus = $lead['status'] ?? 'new';
-                    $leadStage = $lead['lead_stage'] ?? 'warm';
+                    $leadStage = $lead['lead_stage'] ?? 'new';
                     $statusColors = [
                         'new'      => 'bg-brand-blue/15 text-brand-blue border-brand-blue/30',
                         'read'     => 'bg-amber-500/15 text-amber-400 border-amber-500/30',
@@ -169,6 +169,7 @@
                         'archived' => 'bg-white/5 text-brand-muted border-white/10',
                     ];
                     $stageColors = [
+                        'new'       => 'bg-brand-blue/15 text-brand-blue border-brand-blue/40',
                         'hot'       => 'bg-orange-500/15 text-orange-400 border-orange-500/40',
                         'warm'      => 'bg-amber-500/15 text-amber-300 border-amber-500/40',
                         'cold'      => 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40',
@@ -249,6 +250,7 @@
                             @method('PATCH')
                             <select name="lead_stage" onchange="this.form.submit()"
                                     class="w-full text-xs font-semibold rounded-lg px-2.5 py-2 border outline-none bg-brand-black {{ $stageClass }}">
+                                <option value="new" {{ $leadStage === 'new' ? 'selected' : '' }}>New</option>
                                 <option value="hot" {{ $leadStage === 'hot' ? 'selected' : '' }}>Hot</option>
                                 <option value="warm" {{ $leadStage === 'warm' ? 'selected' : '' }}>Warm</option>
                                 <option value="cold" {{ $leadStage === 'cold' ? 'selected' : '' }}>Cold</option>
@@ -401,8 +403,9 @@
                                 <p class="text-xs text-gray-300 line-clamp-2">{{ $lead['message'] ?? '' }}</p>
                             </td>
                             @php
-                                $leadStage = $lead['lead_stage'] ?? 'warm';
+                                $leadStage = $lead['lead_stage'] ?? 'new';
                                 $stageColors = [
+                                    'new'       => 'bg-brand-blue/15 text-brand-blue border-brand-blue/40',
                                     'hot'       => 'bg-orange-500/15 text-orange-400 border-orange-500/40',
                                     'warm'      => 'bg-amber-500/15 text-amber-300 border-amber-500/40',
                                     'cold'      => 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40',
@@ -433,6 +436,7 @@
                                     @method('PATCH')
                                     <select name="lead_stage" onchange="this.form.submit()"
                                             class="w-full text-xs font-semibold rounded-lg px-2.5 py-1.5 border outline-none cursor-pointer bg-brand-black {{ $stageClass }}">
+                                        <option value="new" {{ $leadStage === 'new' ? 'selected' : '' }}>New</option>
                                         <option value="hot" {{ $leadStage === 'hot' ? 'selected' : '' }}>Hot</option>
                                         <option value="warm" {{ $leadStage === 'warm' ? 'selected' : '' }}>Warm</option>
                                         <option value="cold" {{ $leadStage === 'cold' ? 'selected' : '' }}>Cold</option>

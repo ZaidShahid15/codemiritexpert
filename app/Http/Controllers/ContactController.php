@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\AuditFormRequest;
 use App\Http\Requests\ContactFormRequest;
 use App\Mail\ContactConfirmationMail;
 use App\Mail\ContactFormMail;
@@ -53,15 +54,9 @@ class ContactController extends Controller
         return back()->with('success', "Your message has been sent! We'll get back to you within 24 hours.");
     }
 
-    public function audit(Request $request)
+    public function audit(AuditFormRequest $request)
     {
-        $validated = $request->validate([
-            'name'          => 'required|string|max:255',
-            'email'         => 'required|email|max:255',
-            'website_url'   => 'nullable|url|max:255',
-            'business_type' => 'required|string|max:255',
-            'form_source'   => 'nullable|string|max:120',
-        ]);
+        $validated = $request->validated();
 
         $this->leadStore->create([
             'form_source'   => $validated['form_source'] ?? 'Home - Free Website Audit',

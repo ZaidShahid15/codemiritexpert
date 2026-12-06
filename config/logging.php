@@ -127,6 +127,13 @@ return [
             'path' => storage_path('logs/laravel.log'),
         ],
 
+        'spam' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/spam.log'),
+            'level' => 'warning',
+            'replace_placeholders' => true,
+        ],
+
     ],
 
 ];

@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'email' => env('PORTAL_ACCESS_EMAIL', 'owner@codemiritexpert.online'),
+    'email' => env('PORTAL_ACCESS_EMAIL', 'sehar@codemiritexpert.online'),
     'password' => env('PORTAL_ACCESS_PASSWORD', 'Codemir@2026!'),
     'password_hash' => env('PORTAL_ACCESS_PASSWORD_HASH', null),
 

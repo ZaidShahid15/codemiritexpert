@@ -28,6 +28,10 @@
             <div class="lg:col-span-7 bg-brand-card border border-white/5 rounded-3xl p-8 sm:p-10 md:p-12 shadow-2xl" style="padding: 2.25rem;" data-aos="fade-right">
                 <form action="{{ route('contact.send') }}" method="POST" class="space-y-6">
                     @csrf
+                    @honeypot
+                    @error('rate_limit')
+                    <div class="bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl px-4 py-3 text-sm">{{ $message }}</div>
+                    @enderror
                     <input type="hidden" name="form_source" value="Contact Page">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
@@ -79,6 +83,8 @@
                                   class="w-full bg-brand-black border border-white/10 focus:border-brand-blue rounded-xl px-4 py-3.5 text-white font-inter text-sm outline-none transition resize-none @error('description') border-red-500 @enderror">{{ old('description') }}</textarea>
                         @error('description')<p class="text-red-400 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
+
+                    @include('components.turnstile')
 
                     <div class="pt-2">
                         <button type="submit" class="w-full bg-brand-blue hover:bg-brand-blue-hover text-white font-semibold py-4 rounded-xl transition font-inter shadow-lg shadow-brand-blue/20 text-base">

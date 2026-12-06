@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +22,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        RateLimiter::for('public-forms', function (Request $request) {
+            return Limit::perMinutes(10, 3)
+                ->by($request->ip())
+                ->response(function (Request $request, array $headers) {
+                    return back()
+                        ->withInput()
+                        ->withErrors([
+                            'rate_limit' => 'You have submitted too many requests. Please wait 10 minutes before trying again.',
+                        ]);
+                });
+        });
     }
 }
